@@ -85,32 +85,3 @@ button:hover {
 	margin-bottom: 125px;
 	text-align: justify;
 }
-
-.centeredContainer {
-	display: grid;
-	place-items: center;
-	width: 750px;
-	height: 750px;
-	max-width: 100%;
-	margin-left: auto;
-	margin-right: auto;
-}
-
-#picture1 {
-	background-image: url("f/children_playing_view_of_mt_fuji_takeuchi_seiho.jpg");
-	background-size: cover;
-	background-position: right;
-	width: 750px;
-	height: 750px;
-	max-width: 100%;
-	margin-left: auto;
-	margin-right: auto;
-}
-
-#breatheAnimation {
-	width: 1%;
-	height: 1%;
-	background-color: black;
-	border-radius: 50%;
-	transition: width 6s ease-in-out, height 6s ease-in-out;
-}
