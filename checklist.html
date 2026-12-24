@@ -4,117 +4,111 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Checklist</title>
+    <link rel="stylesheet" href="style1.css" />
     <style>
+      /* Page-specific styles on top of the site default (style1.css).
+         Text, headings and buttons inherit the site's global type scale;
+         the rules below only cover layout, controls and states the site does not provide. */
+
       * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        padding: 2rem 1rem;
-        background: #f5f5f4;
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-        color: #1c1917;
-      }
-      .wrap { max-width: 32rem; margin: 0 auto; }
-      .card {
-        background: #fff;
-        border: 1px solid #e7e5e4;
-        border-radius: 16px;
-        overflow: hidden;
-      }
-      .url-panel { margin-top: 1rem; padding: 1.25rem; }
 
-      .hero { background: #059669; padding: 1.25rem 1.5rem; }
-      .hero h1 { margin: 0; font-size: 1.25rem; color: #fff; }
-      .hero p { margin: 0.25rem 0 0; font-size: 0.875rem; color: #d1fae5; }
+      h1, h2 { font: inherit; margin: 0; }
+      h2 { display: flex; align-items: center; gap: 0.5rem; }
 
-      .pad { padding: 1.25rem 1.5rem 1.5rem; }
-      .add-row { margin-top: 1rem; display: flex; gap: 0.5rem; }
+      button { font-size: inherit; }
+
       input {
-        flex: 1; min-width: 0; border: 1px solid #e7e5e4; border-radius: 8px;
-        padding: 0.5rem 0.75rem; font-size: 0.875rem; font-family: inherit; color: #1c1917;
+        appearance: none;
+        font: inherit;
+        color: var(--font-color);
+        background: transparent;
+        border: none;
+        border-bottom: medium solid var(--font-color);
+        border-radius: 0;
+        padding: 1px 10px;
       }
-      input:focus { outline: 2px solid #10b981; outline-offset: 0; border-color: transparent; }
-      #urlField { background: #fafaf9; font-family: ui-monospace, monospace; font-size: 0.75rem; color: #57534e; }
-      #urlField:focus { outline: none; }
+      input::placeholder { color: var(--font-color); opacity: 0.45; font-style: italic; }
+      input:focus { outline: 2px solid var(--font-color); outline-offset: 2px; }
 
-      .btn {
-        border: 1px solid #d6d3d1; background: #fff; color: #44403c;
-        border-radius: 8px; padding: 0.5rem 0.875rem;
-        font-size: 0.8125rem; font-weight: 500; cursor: pointer; font-family: inherit;
-      }
-      .btn:hover { background: #fafaf9; }
-      .btn.green { background: #059669; border-color: #059669; color: #fff; }
-      .btn.green:hover { background: #047857; }
-      .btn.dark { background: #1e293b; border-color: #1e293b; color: #fff; }
-      .btn.dark:hover { background: #334155; }
-      .btn.outline { border-color: #059669; color: #047857; }
-      .btn.outline:hover { background: #ecfdf5; }
+      code { font: inherit; font-style: italic; }
 
-      #list { list-style: none; margin: 0; padding: 0.25rem 0; }
-      #list li {
-        display: flex; align-items: center; gap: 0.75rem;
-        border-radius: 8px; padding: 0.5rem 0.5rem;
-      }
-      #list li:hover { background: #fafaf9; }
-      .empty { padding: 2rem 0; text-align: center; font-size: 0.875rem; color: #a8a29e; }
+      .add-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+      .add-row input { flex: 1; min-width: 0; }
 
-      .cb {
-        position: relative; flex-shrink: 0; width: 20px; height: 20px;
-        border: 1px solid #d6d3d1; border-radius: 6px; background: #fff;
-        cursor: pointer; padding: 0;
+      #list { list-style: none; margin: 0; padding: 0; }
+      #list li { display: flex; align-items: center; gap: 0.75rem; padding: 0.25rem 0; }
+      #list li.empty { display: block; padding: 1rem 0; text-align: center; font-style: italic; }
+
+      button.cb, button.cb:hover, button.cb:active {
+        position: relative; flex-shrink: 0;
+        width: 20px; height: 20px;
+        padding: 0; margin: 0;
+        background: transparent;
+        border: 2px solid var(--font-color);
+        border-radius: 0;
+        cursor: pointer;
       }
-      .cb:hover { border-color: #10b981; }
-      .cb.done { background: #059669; border-color: #059669; }
-      .cb.done::after {
-        content: ""; position: absolute; left: 6px; top: 2px;
+      button.cb.done, button.cb.done:hover, button.cb.done:active {
+        background: var(--font-color);
+        border-color: var(--font-color);
+      }
+      button.cb.done::after {
+        content: ""; position: absolute; left: 5px; top: 1px;
         width: 5px; height: 10px;
-        border: solid #fff; border-width: 0 2px 2px 0;
+        border: solid var(--background-color); border-width: 0 2px 2px 0;
         transform: rotate(45deg);
       }
-      .name { flex: 1; font-size: 0.875rem; cursor: pointer; user-select: none; color: #292524; }
-      .name.done { text-decoration: line-through; color: #a8a29e; }
-      .del {
-        border: none; background: none; padding: 0.25rem; margin-left: auto;
-        color: #d6d3d1; font-size: 1rem; line-height: 1; cursor: pointer;
-        opacity: 0; transition: opacity 0.15s, color 0.15s; font-family: inherit;
-      }
-      #list li:hover .del { opacity: 1; }
-      .del:hover { color: #dc2626; }
 
-      h2 { margin: 0; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; color: #44403c; }
-      .pulse { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
-      .hint { margin: 0.25rem 0 0; font-size: 0.75rem; color: #78716c; }
-      .hint code, .enc-note code { background: #f5f5f4; padding: 0 4px; border-radius: 4px; }
-      .url-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
-      .divider { border-top: 1px solid #f5f5f4; margin-top: 1rem; padding-top: 1rem; }
-      .subhead { margin: 0; font-size: 0.75rem; font-weight: 500; color: #57534e; }
-      .err { margin: 0.5rem 0 0; font-size: 0.75rem; color: #dc2626; display: none; }
+      .name { flex: 1; cursor: pointer; user-select: none; }
+      .name.done { text-decoration: line-through; font-style: italic; }
+
+      button.del, button.del:hover, button.del:active {
+        background: none; border: none;
+        color: var(--font-color);
+        padding: 0 0.25rem; margin: 0 0 0 auto;
+        font-style: normal;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      #list li:hover button.del { opacity: 1; }
+      button.del:hover { color: #dc2626; }
+
+      .pulse {
+        display: inline-block; flex-shrink: 0;
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--font-color);
+      }
+      .hint { font-style: italic; }
+      .subhead { margin: 1.5rem 0 0; }
+      .url-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+      .url-row input { flex: 1; min-width: 0; }
+      .err { color: #dc2626; font-style: italic; display: none; }
       .err.show { display: block; }
-      .enc-note { margin: 1rem 0 0; font-size: 0.6875rem; color: #a8a29e; }
+      .enc-note { font-style: italic; }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <div class="card">
-        <div class="hero">
-          <h1>📋 Checklist</h1>
-          <p>
-            No account, no database — the whole list lives in the URL fragment.
-            Plain HTML, CSS and JavaScript — no frameworks.
-          </p>
-        </div>
+    <div class="container">
 
-        <div class="pad">
-          <form class="add-row" id="addForm">
-            <input id="draftInput" placeholder="Add an item…" autocomplete="off" />
-            <button type="submit" class="btn green">Add</button>
-          </form>
-          <p class="err" id="addError"></p>
-
-          <ul id="list"></ul>
-        </div>
+      <div class="row">
+        <h1>Checklist</h1>
+        <p>
+          No account, no database — the whole list lives in the URL fragment.
+          Plain HTML, CSS and JavaScript — no frameworks.
+        </p>
       </div>
 
-      <div class="card url-panel">
+      <div class="row">
+        <form class="add-row" id="addForm">
+          <input id="draftInput" placeholder="Add an item…" autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+        <p class="err" id="addError"></p>
+        <ul id="list"></ul>
+      </div>
+
+      <div class="row">
         <h2><span class="pulse"></span> This link IS the saved list</h2>
         <p class="hint">
           Bookmark it, or paste it into the field below to restore the list. The fragment (after
@@ -122,22 +116,25 @@
         </p>
         <div class="url-row">
           <input id="urlField" readonly />
-          <button id="copyBtn" class="btn dark">Copy</button>
+          <button id="copyBtn">Copy</button>
         </div>
-        <div class="divider">
-          <p class="subhead">Restore from a link</p>
-          <div class="url-row">
-            <input id="pasteField" placeholder="Paste a list link here…" />
-            <button id="loadBtn" class="btn outline">Load</button>
-          </div>
-          <p class="err" id="loadError">That does not look like a valid list link.</p>
+        <p class="subhead">Restore from a link</p>
+        <div class="url-row">
+          <input id="pasteField" placeholder="Paste a list link here…" />
+          <button id="loadBtn">Load</button>
         </div>
+        <p class="err" id="loadError">That does not look like a valid list link.</p>
         <p class="enc-note">
           Encoding: v1, each item is done-flag + name joined by <code>|</code>, then URL-encoded
           and base64. The scheme is versioned so the format can change later without breaking old
           links.
         </p>
       </div>
+
+      <div class="row">
+        <p><a class="b" href="index.html">Riva Kepych</a></p>
+      </div>
+
     </div>
 
     <script>
