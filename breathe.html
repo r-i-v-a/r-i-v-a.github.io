@@ -1,27 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 	<title>Breathe</title>
 	<link rel="stylesheet" href="style1.css" />
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<style>
-		.centeredContainer {
+		body {
 			display: grid;
 			place-items: center;
-			width: 750px;
-			height: 750px;
-			max-width: 100%;
-			margin-left: auto;
-			margin-right: auto;
+			min-height: 100vh;
+		}
+
+		.stage {
+			position: relative;
+			width: min(86vmin, 34rem);
+			aspect-ratio: 1;
+			display: grid;
+			place-items: center;
 		}
 
 		#breatheAnimation {
 			width: 1%;
 			height: 1%;
-			background-color: black;
+			background-color: var(--font-color);
 			border-radius: 50%;
+			/* 6s transition against the 7s timer below: the extra second is the
+				deliberate pause at full expansion and at minimum size. */
 			transition: width 6s ease-in-out, height 6s ease-in-out;
+		}
+
+		.stage-text {
+			position: absolute;
+			inset: 0;
+			display: grid;
+			place-items: center;
+			margin: 0;
+			pointer-events: none;
+		}
+
+		.stage-text span {
+			grid-area: 1 / 1;
+			color: #ffffff;
+			mix-blend-mode: difference;
+			/* explicit size: style1.css scales all spans with viewport width */
+			font-size: 1rem;
+			transition: opacity 1.5s ease;
 		}
 
 		#breatheInText {
@@ -35,70 +60,56 @@
 </head>
 
 <body>
-	<div class="container">
-
-		<div class="row">
-			<p id="breatheInText">breathe in</p>
-		</div>
-
-		<div class="row">
-			<div class="centeredContainer">
-				<div id="breatheAnimation"></div>
-			</div>
-		</div>
-
-		<div class="row">
-			<p id="breatheOutText">breathe out</p>
-		</div>
-
-		<script>
-			const breatheInTextElement = document.getElementById('breatheInText');
-			const breatheOutTextElement = document.getElementById('breatheOutText');
-			const breatheAnimationElement = document.getElementById('breatheAnimation');
-
-			const lengthMs = 7000;
-
-			function breatheIn() {
-				breatheInTextElement.style.opacity = 1;
-				breatheOutTextElement.style.opacity = 0;
-				animateBreathe(1, 100); // Animate from 1% to 100%
-			}
-
-			function breatheOut() {
-				breatheInTextElement.style.opacity = 0;
-				breatheOutTextElement.style.opacity = 1;
-				animateBreathe(100, 1); // Animate from 100% to 1%
-			}
-
-			// Helper function for animation
-			function animateBreathe(startPercent, endPercent) {
-				breatheAnimationElement.style.width = `${startPercent}%`;
-				breatheAnimationElement.style.height = `${startPercent}%`;
-				// Force reflow to ensure the transition starts from the new size
-				void breatheAnimationElement.offsetWidth;
-				breatheAnimationElement.style.width = `${endPercent}%`;
-				breatheAnimationElement.style.height = `${endPercent}%`;
-			}
-
-			// Helper function for waiting a specified time
-			function sleep(ms) {
-				return new Promise(resolve => setTimeout(resolve, ms));
-			}
-
-			async function breatheLoop() {
-				while (true) {
-					breatheIn();
-					await sleep(lengthMs); // Pause for animation
-					breatheOut();
-					await sleep(lengthMs); // Pause for animation
-				}
-			}
-
-			// Start the loop
-			breatheLoop();
-		</script>
-
+	<div class="stage">
+		<div id="breatheAnimation"></div>
+		<p class="stage-text">
+			<span id="breatheInText">breathe in</span>
+			<span id="breatheOutText">breathe out</span>
+		</p>
 	</div>
+
+	<script>
+		const breatheInTextElement = document.getElementById('breatheInText');
+		const breatheOutTextElement = document.getElementById('breatheOutText');
+		const breatheAnimationElement = document.getElementById('breatheAnimation');
+
+		const lengthMs = 7000;
+
+		function breatheIn() {
+			breatheInTextElement.style.opacity = 1;
+			breatheOutTextElement.style.opacity = 0;
+			animateBreathe(1, 100);
+		}
+
+		function breatheOut() {
+			breatheInTextElement.style.opacity = 0;
+			breatheOutTextElement.style.opacity = 1;
+			animateBreathe(100, 1);
+		}
+
+		function animateBreathe(startPercent, endPercent) {
+			breatheAnimationElement.style.width = `${startPercent}%`;
+			breatheAnimationElement.style.height = `${startPercent}%`;
+			void breatheAnimationElement.offsetWidth;
+			breatheAnimationElement.style.width = `${endPercent}%`;
+			breatheAnimationElement.style.height = `${endPercent}%`;
+		}
+
+		function sleep(ms) {
+			return new Promise(resolve => setTimeout(resolve, ms));
+		}
+
+		async function breatheLoop() {
+			while (true) {
+				breatheIn();
+				await sleep(lengthMs);
+				breatheOut();
+				await sleep(lengthMs);
+			}
+		}
+
+		breatheLoop();
+	</script>
 </body>
 
 </html>
