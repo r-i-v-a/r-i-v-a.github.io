@@ -13,7 +13,7 @@ div,
 span,
 p {
 	color: var(--font-color);
-	font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+	font-family: "Times New Roman", serif;
 }
 
 @media screen and (min-width: 1001px) {
@@ -47,24 +47,20 @@ a:hover {
 	color: var(--font-color);
 	background-color: var(--background-color);
 	border-bottom: medium solid var(--font-color);
-	padding: 1px 10px;
+	padding: 1px 15px;
 	margin-right: 10px;
 	font-family: inherit;
 	font-style: italic;
 	text-decoration: none;
 }
 
-a.b:link,
-a.b:visited,
-a.b:active,
-a.b:hover,
 button,
 button:active,
 button:hover {
-	color: var(--background-color);
-	background-color: var(--font-color);
-	border: none;
-	padding: 1px 20px;
+	color: var(--font-color);
+	background-color: var(--background-color);
+	border: medium solid var(--font-color);
+	padding: 1px 15px;
 	margin-right: 10px;
 	font-family: inherit;
 	font-style: italic;
@@ -83,5 +79,5 @@ button:hover {
 	border: none;
 	margin-top: 125px;
 	margin-bottom: 125px;
-	text-align: justify;
+	text-align: center;
 }
