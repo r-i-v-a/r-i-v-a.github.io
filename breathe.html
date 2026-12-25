@@ -21,16 +21,6 @@
 			place-items: center;
 		}
 
-		#breatheAnimation {
-			width: 1%;
-			height: 1%;
-			background-color: var(--font-color);
-			border-radius: 50%;
-			/* 6s transition against the 7s timer below: the extra second is the
-				deliberate pause at full expansion and at minimum size. */
-			transition: width 6s ease-in-out, height 6s ease-in-out;
-		}
-
 		.stage-text {
 			position: absolute;
 			inset: 0;
@@ -47,6 +37,16 @@
 			/* explicit size: style1.css scales all spans with viewport width */
 			font-size: 1rem;
 			transition: opacity 1.5s ease;
+		}
+
+		#breatheAnimation {
+			width: 1%;
+			height: 1%;
+			background-color: var(--font-color);
+			border-radius: 50%;
+			/* 6s transition against the 7s timer below: the extra second is the
+				deliberate pause at full expansion and at minimum size. */
+			transition: width 6s ease-in-out, height 6s ease-in-out;
 		}
 
 		#breatheInText {
