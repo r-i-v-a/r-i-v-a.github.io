@@ -1,6 +1,7 @@
 :root {
-	--background-color: #efefef;
 	--font-color: #111111;
+	--background-color: #efefef;
+	--alert-background-color: #d29d48;
 }
 
 html {
@@ -24,11 +25,13 @@ p {
 
 @media screen and (min-width: 1001px) {
 
-	body,
-	div,
-	span,
-	p {
-		font-size: 1.5vw;
+	.alert {
+		font-size: 1em;
+		letter-spacing: 0.09em;
+	}
+
+	.row {
+		font-size: 1.5em;
 		line-height: 1.7em;
 		letter-spacing: 0.09em;
 	}
@@ -36,11 +39,13 @@ p {
 
 @media screen and (max-width: 1000px) {
 
-	body,
-	div,
-	span,
-	p {
-		font-size: 5vw;
+	.alert {
+		font-size: 1.2em;
+		letter-spacing: 0.09em;
+	}
+
+	.row {
+		font-size: 2em;
 		line-height: 1.7em;
 		letter-spacing: 0.09em;
 	}
@@ -78,6 +83,17 @@ button:hover {
 	max-width: 90%;
 	margin-left: auto;
 	margin-right: auto;
+}
+
+.alert {
+	color: var(--font-color);
+	background-color: var(--alert-background-color);
+	width: 100%;
+	border: none;
+	padding: 15px;
+	margin-top: 125px;
+	margin-bottom: 125px;
+	text-align: justify;
 }
 
 .row {
