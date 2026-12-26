@@ -85,13 +85,5 @@ button:hover {
 	border: none;
 	margin-top: 125px;
 	margin-bottom: 125px;
-	text-align: center;
-}
-
-.page {
-	width: 100%;
-	border: none;
-	margin-top: 125px;
-	margin-bottom: 125px;
 	text-align: justify;
 }
