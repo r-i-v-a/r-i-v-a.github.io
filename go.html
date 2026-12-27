@@ -321,6 +321,19 @@
       </p>
     </div>
 
+    <div class="row">
+      <div class="status">
+        <div class="seg" id="sizeToggle" aria-label="Board size">
+          Board size
+          <button data-size="9">9×9</button>
+          <button data-size="19" class="active">19×19</button>
+        </div>
+        <div class="spacer">
+          <button id="passBtn">Pass</button>
+          <button id="newBtn">New game</button>
+        </div>
+      </div>
+    </div>
 
     <div class="row">
       <div class="status">
@@ -328,18 +341,10 @@
           <span class="dot" id="turnDot"></span>
           <span id="turnText">Black to play</span>
         </div>
-        <div class="seg" id="sizeToggle" aria-label="Board size">
-          <button data-size="9">9×9</button>
-          <button data-size="19" class="active">19×19</button>
-        </div>
         <span class="muted" id="lastMove"></span>
         <span class="warn" id="passWarn" style="display: none">
           One pass — a second pass ends the game
         </span>
-        <div class="spacer">
-          <button id="passBtn">Pass</button>
-          <button id="newBtn">New game</button>
-        </div>
       </div>
 
       <div class="sticky" id="msg" style="display: none"></div>
