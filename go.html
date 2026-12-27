@@ -304,10 +304,6 @@
     .err.show {
       display: block;
     }
-
-    .enc-note {
-      font-style: italic;
-    }
   </style>
 </head>
 
@@ -316,12 +312,15 @@
 
     <div class="row">
       <h1>Play-by-link Go</h1>
+    </div>
+
+    <div class="sticky">
       <p>
-        No server, no account: make a move, send the new link to your opponent. The whole
-        game lives in the URL fragment. 9×9 for quick games, 19×19 for the real thing.
-        Plain HTML, CSS and JavaScript — no framework.
+        Make a move, copy the updated link, and send it to the other player. No account necessary, and nothing is stored
+        on a server: the game state is saved in the URL.
       </p>
     </div>
+
 
     <div class="row">
       <div class="status">
@@ -385,11 +384,6 @@
         <button id="loadBtn">Load</button>
       </div>
       <p class="err" id="loadError">That does not look like a valid game link.</p>
-      <p class="enc-note">
-        Encoding v1: 2 bits per intersection packed into bytes, URL-safe base64, board size
-        first. The version prefix means the format can change later without breaking old
-        links. Everything after # is never sent to any server.
-      </p>
     </div>
 
     <div class="row">
