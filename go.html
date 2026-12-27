@@ -25,7 +25,7 @@
     }
 
     button:disabled {
-      opacity: 0.4;
+      opacity: 0.3;
       cursor: default;
     }
 
@@ -38,11 +38,6 @@
       border-bottom: 2px solid var(--font-color);
       border-radius: 0;
       padding: 1px 10px;
-    }
-
-    code {
-      font: inherit;
-      font-style: italic;
     }
 
     /* status bar */
@@ -114,12 +109,6 @@
       color: var(--background-color);
     }
 
-    .msg {
-      color: #b45309;
-      font-style: italic;
-      margin-bottom: 1rem;
-    }
-
     /* score panel */
     .score {
       display: none;
@@ -165,8 +154,6 @@
       font-style: italic;
     }
 
-    /* board — design unchanged; the coordinate-label rules also shield the board
-         from the site's global type scale (font-size, line-height, letter-spacing) */
     .board-outer {
       margin: 0 auto;
       width: 100%;
@@ -278,12 +265,6 @@
       background: #dc2626;
     }
 
-    .board-note {
-      margin: 0.75rem 0 0;
-      text-align: center;
-      font-style: italic;
-    }
-
     /* URL panel */
     .pulse {
       display: inline-block;
@@ -362,7 +343,7 @@
         </div>
       </div>
 
-      <div class="msg" id="msg" style="display: none"></div>
+      <div class="sticky" id="msg" style="display: none"></div>
 
       <div class="score" id="scorePanel">
         <div class="score-row">
@@ -407,7 +388,7 @@
       <p class="enc-note">
         Encoding v1: 2 bits per intersection packed into bytes, URL-safe base64, board size
         first. The version prefix means the format can change later without breaking old
-        links. Everything after <code>#</code> is never sent to any server.
+        links. Everything after # is never sent to any server.
       </p>
     </div>
 
