@@ -14,12 +14,6 @@
       box-sizing: border-box;
     }
 
-    h2 {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
     button {
       font-size: inherit;
     }
@@ -69,11 +63,6 @@
     }
 
     .muted {
-      font-style: italic;
-    }
-
-    .warn {
-      color: #b45309;
       font-style: italic;
     }
 
@@ -266,15 +255,6 @@
     }
 
     /* URL panel */
-    .pulse {
-      display: inline-block;
-      flex-shrink: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--font-color);
-    }
-
     .hint {
       font-style: italic;
     }
@@ -342,9 +322,6 @@
           <span id="turnText">Black to play</span>
         </div>
         <span class="muted" id="lastMove"></span>
-        <span class="warn" id="passWarn" style="display: none">
-          One pass — a second pass ends the game
-        </span>
       </div>
 
       <div class="sticky" id="msg" style="display: none"></div>
@@ -353,13 +330,13 @@
         <div class="score-row">
           <div class="score-box">
             <div class="label">Black</div>
-            <div class="big" id="scoreBlack">0</div>
+            <div id="scoreBlack">0</div>
             <div class="sub" id="scoreBlackSub"></div>
           </div>
           <div class="score-mid" id="scoreMid"></div>
           <div class="score-box">
             <div class="label">White</div>
-            <div class="big" id="scoreWhite">0</div>
+            <div id="scoreWhite">0</div>
             <div class="sub" id="scoreWhiteSub"></div>
           </div>
         </div>
@@ -636,8 +613,7 @@
       var n = state.n;
       var over = state.passes >= 2;
 
-      boardEl.className = "board " + (over ? "over " : "") +
-        (state.turn === BLACK ? "turn-black" : "turn-white");
+      boardEl.className = "board";
 
       var deadSet = new Set(state.dead);
       for (var i = 0; i < n * n; i++) {
@@ -646,7 +622,6 @@
         if (v === 0 && hoshi.indexOf(i) >= 0) cls += " hoshi";
         if (state.last === i && v !== 0) cls += " last";
         if (deadSet.has(i)) cls += " dead";
-        if (i === state.ko && !over) cls += " ko";
         cells[i].className = cls;
       }
 
@@ -656,17 +631,19 @@
         : (state.turn === BLACK ? "Black to play" : "White to play");
       document.getElementById("lastMove").textContent =
         state.last >= 0 ? "Last move: " + coordName(state.last, n) : "";
-      document.getElementById("passWarn").style.display =
-        state.passes === 1 && !over ? "" : "none";
       document.getElementById("passBtn").disabled = over;
 
       var buttons = document.querySelectorAll("#sizeToggle button");
       for (var b = 0; b < buttons.length; b++)
         buttons[b].classList.toggle("active", +buttons[b].dataset.size === n);
 
+      var displayMsg = msg;
+      if (!displayMsg && state.passes === 1 && !over) {
+        displayMsg = "One pass — a second pass ends the game";
+      }
       var msgEl = document.getElementById("msg");
-      msgEl.style.display = msg ? "" : "none";
-      msgEl.textContent = msg || "";
+      msgEl.style.display = displayMsg ? "" : "none";
+      msgEl.textContent = displayMsg || "";
 
       var scorePanel = document.getElementById("scorePanel");
       if (over) {
