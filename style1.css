@@ -1,7 +1,7 @@
 :root {
 	--font-color: #111111;
 	--background-color: #efefef;
-	--alert-background-color: #d29d48;
+	--sticky-background-color: #d29d48;
 }
 
 html {
@@ -58,8 +58,8 @@ button:hover {
 	margin-right: auto;
 }
 
-.alert {
-	background-color: var(--alert-background-color);
+.sticky {
+	background-color: var(--sticky-background-color);
 	width: 100%;
 	border: none;
 	padding: 1rem;
