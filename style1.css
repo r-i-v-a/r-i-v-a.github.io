@@ -60,7 +60,6 @@ button:hover {
 
 .sticky {
 	background-color: var(--sticky-background-color);
-	width: 100%;
 	border: none;
 	padding: 1rem;
 	margin-top: 125px;
@@ -72,12 +71,11 @@ button:hover {
 }
 
 .row {
-	width: 100%;
 	border: none;
 	margin-top: 125px;
 	margin-bottom: 125px;
 	text-align: justify;
-	font-size: 1.5rem;
-	line-height: 1.7em;
+	font-size: 1.4rem;
+	line-height: 1.8em;
 	letter-spacing: 0.09em;
 }
