@@ -4,6 +4,10 @@
 	--sticky-background-color: #d29d48;
 }
 
+* {
+	box-sizing: border-box;
+}
+
 html {
 	margin: 0;
 	min-height: 100%;
@@ -34,6 +38,7 @@ a:hover {
 	padding: 1px 15px;
 	margin-right: 10px;
 	font-family: inherit;
+	font-size: inherit;
 	font-style: italic;
 	text-decoration: none;
 }
@@ -47,6 +52,7 @@ button:hover {
 	padding: 1px 15px;
 	margin-right: 10px;
 	font-family: inherit;
+	font-size: inherit;
 	font-style: italic;
 	text-decoration: none;
 }
@@ -54,8 +60,7 @@ button:hover {
 .container {
 	width: 750px;
 	max-width: 90%;
-	margin-left: auto;
-	margin-right: auto;
+	margin: 0 auto;
 }
 
 .sticky {
