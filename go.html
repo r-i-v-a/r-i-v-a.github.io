@@ -2,23 +2,16 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Play-by-link Go</title>
-  <link rel="stylesheet" href="style1.css" />
+  <link rel="stylesheet" href="style1.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    /* Page-specific styles on top of the site default (style1.css).
-         Text, headings and buttons inherit the site's global type scale;
-         the rules below only cover layout, controls and states the site does not provide. */
-
     * {
       box-sizing: border-box;
-    }
-
-    h1,
-    h2 {
-      font: inherit;
-      margin: 0;
     }
 
     h2 {
@@ -418,12 +411,12 @@
       <h2><span class="pulse"></span> This link IS the game</h2>
       <p class="hint" id="urlHint"></p>
       <div class="url-row">
-        <input id="urlField" readonly />
+        <input id="urlField" readonly>
         <button id="copyBtn">Copy</button>
       </div>
       <p class="subhead">Load a position from a link</p>
       <div class="url-row">
-        <input id="pasteField" placeholder="Paste a game link here…" />
+        <input id="pasteField" placeholder="Paste a game link here…">
         <button id="loadBtn">Load</button>
       </div>
       <p class="err" id="loadError">That does not look like a valid game link.</p>
@@ -722,7 +715,7 @@
         document.getElementById("scoreWhiteSub").textContent =
           sc.whiteStones + " stones + " + sc.whiteTerr + " territory";
         document.getElementById("scoreMid").innerHTML =
-          (sc.neutral > 0 ? sc.neutral + " neutral" : "no neutral") + "<br />komi " + KOMI + " to White";
+          (sc.neutral > 0 ? sc.neutral + " neutral" : "no neutral") + "<br>komi " + KOMI + " to White";
         document.getElementById("scoreResult").textContent =
           sc.black > sc.white
             ? "Black wins by " + (sc.black - sc.white).toFixed(1)
