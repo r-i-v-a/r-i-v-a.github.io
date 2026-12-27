@@ -239,14 +239,6 @@
     }
 
     /* URL panel */
-    .hint {
-      font-style: italic;
-    }
-
-    .subhead {
-      margin: 1.5rem 0 0;
-    }
-
     .url-row {
       display: flex;
       align-items: center;
@@ -258,16 +250,6 @@
       flex: 1;
       min-width: 0;
     }
-
-    .err {
-      color: #dc2626;
-      font-style: italic;
-      display: none;
-    }
-
-    .err.show {
-      display: block;
-    }
   </style>
 </head>
 
@@ -276,13 +258,6 @@
 
     <div class="row">
       <h1>Play-by-link Go</h1>
-    </div>
-
-    <div class="sticky">
-      <p>
-        Make a move, copy the updated link, and send it to the other player. No account necessary, and nothing is stored
-        on a server: the game state is saved in the URL.
-      </p>
     </div>
 
     <div class="row">
@@ -333,18 +308,18 @@
       </div>
     </div>
 
+    <div class="sticky">
+      <p>
+        Make a move, copy the updated link, and send it to the other player. No account necessary, and nothing is stored
+        on a server: the game state is saved in the URL.
+      </p>
+    </div>
+
     <div class="row">
-      <p class="hint" id="urlHint"></p>
       <div class="url-row">
         <input id="urlField" readonly>
         <button id="copyBtn">Copy</button>
       </div>
-      <p class="subhead">Load a position from a link</p>
-      <div class="url-row">
-        <input id="pasteField">
-        <button id="loadBtn">Load</button>
-      </div>
-      <p class="err" id="loadError">That does not look like a valid game link.</p>
     </div>
 
     <div class="row">
@@ -642,9 +617,6 @@
 
       var fragment = encodeState(state);
       document.getElementById("urlField").value = "https://r-i-v-a.github.io/go.html#" + fragment;
-      document.getElementById("urlHint").textContent =
-        "Full " + n + "×" + n + " position, whose turn, ko status and dead-stone marks — about " +
-        fragment.length + " characters, in the fragment so no server ever sees it.";
     }
 
     // ---------- message handling ----------
@@ -717,26 +689,6 @@
 
     document.getElementById("urlField").addEventListener("focus", function () {
       this.select();
-    });
-
-    document.getElementById("loadBtn").addEventListener("click", function () {
-      var input = document.getElementById("pasteField");
-      var errEl = document.getElementById("loadError");
-      var loaded = decodeState(input.value);
-      if (loaded) {
-        state = loaded;
-        setMsg(null);
-        errEl.classList.remove("show");
-        input.value = "";
-        buildBoard();
-        render();
-      } else {
-        errEl.classList.add("show");
-      }
-    });
-
-    document.getElementById("pasteField").addEventListener("input", function () {
-      document.getElementById("loadError").classList.remove("show");
     });
 
     // ---------- init ----------
