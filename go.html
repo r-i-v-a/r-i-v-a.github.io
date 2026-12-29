@@ -126,11 +126,6 @@
       font-style: italic;
     }
 
-    .score-note {
-      text-align: center;
-      font-style: italic;
-    }
-
     .board-outer {
       margin: 0 auto;
       width: 100%;
@@ -295,9 +290,6 @@
           </div>
         </div>
         <p class="score-result" id="scoreResult"></p>
-        <p class="score-note">
-          Naive area scoring — click stones to mark them dead before trusting the count.
-        </p>
       </div>
 
       <div class="board-outer" id="boardOuter">
@@ -635,7 +627,7 @@
           else state.dead.push(idx);
           setMsg(null);
         } else {
-          setMsg("Game over — start a new game or load a link.");
+          setMsg("Game over. Start a new game or load a link.");
         }
         render();
         return;
@@ -664,7 +656,7 @@
       state.turn = 3 - state.turn;
       state.ko = -1;
       state.last = -1;
-      setMsg(state.passes >= 2 ? "Both players passed — game over. Click stones to mark them dead." : null);
+      setMsg(state.passes >= 2 ? "Both players passed — game over. Click stones to mark them dead, then take the score." : null);
       render();
     });
 
