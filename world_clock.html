@@ -18,6 +18,33 @@
 			font-variation-settings:
 				"ROND" 0;
 			font-size: 4rem;
+			margin: 0;
+		}
+
+		select {
+			appearance: none;
+			-webkit-appearance: none;
+			color: var(--font-color);
+			background-color: transparent;
+			border: 2px solid var(--font-color);
+			border-radius: 0;
+			padding: 1px 15px;
+			margin-right: 10px;
+			font-family: inherit;
+			font-size: inherit;
+			font-style: italic;
+			cursor: pointer;
+			max-width: 100%;
+		}
+
+		.clock-row {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			margin-top: 125px;
+			margin-bottom: 125px;
 		}
 	</style>
 </head>
@@ -25,27 +52,96 @@
 <body>
 	<div class="container">
 
-		<div class="row">
-			[Timezone drop-down selector]
-			<h1>11:11:11 AM</h1>
+		<div class="row clock-row">
+			<select class="tz-select" aria-label="Timezone 1"></select>
+			<h1 class="clock">00:00:00 AM</h1>
 		</div>
 
-		<div class="row">
-			[Timezone drop-down selector]
-			<h1>11:11:11 AM</h1>
+		<div class="row clock-row">
+			<select class="tz-select" aria-label="Timezone 2"></select>
+			<h1 class="clock">00:00:00 AM</h1>
 		</div>
 
-		<div class="row">
-			[Timezone drop-down selector]
-			<h1>11:11:11 AM</h1>
+		<div class="row clock-row">
+			<select class="tz-select" aria-label="Timezone 3"></select>
+			<h1 class="clock">00:00:00 AM</h1>
 		</div>
 
-		<div class="row">
-			[Timezone drop-down selector]
-			<h1>11:11:11 AM</h1>
+		<div class="row clock-row">
+			<select class="tz-select" aria-label="Timezone 4"></select>
+			<h1 class="clock">00:00:00 AM</h1>
 		</div>
 
 	</div>
+
+	<script>
+		// Curated fallback for browsers without Intl.supportedValuesOf
+		var FALLBACK_ZONES = [
+			"UTC",
+			"America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles",
+			"America/Sao_Paulo", "America/Anchorage", "Pacific/Honolulu",
+			"Europe/London", "Europe/Paris", "Europe/Berlin", "Europe/Moscow",
+			"Africa/Cairo", "Africa/Johannesburg",
+			"Asia/Dubai", "Asia/Kolkata", "Asia/Bangkok", "Asia/Shanghai",
+			"Asia/Tokyo", "Asia/Seoul", "Asia/Singapore",
+			"Australia/Sydney", "Australia/Perth",
+			"Pacific/Auckland"
+		];
+
+		function getZones() {
+			try {
+				if (typeof Intl.supportedValuesOf === "function")
+					return Intl.supportedValuesOf("timeZone");
+			} catch (e) { /* fall through */ }
+			return FALLBACK_ZONES;
+		}
+
+		var selects = document.querySelectorAll(".tz-select");
+		var clocks = document.querySelectorAll(".clock");
+		var zones = getZones();
+
+		// Default selections: local zone first, then a few spread-out defaults
+		var localZone = "UTC";
+		try {
+			localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+		} catch (e) { /* keep UTC */ }
+		var defaults = [localZone, "UTC", "America/New_York", "Asia/Tokyo"];
+
+		for (var i = 0; i < selects.length; i++) {
+			var sel = selects[i];
+			for (var j = 0; j < zones.length; j++) {
+				var opt = document.createElement("option");
+				opt.value = zones[j];
+				opt.textContent = zones[j].replace(/_/g, " ");
+				sel.appendChild(opt);
+			}
+			var wanted = defaults[i] || "UTC";
+			sel.value = zones.indexOf(wanted) >= 0 ? wanted : "UTC";
+			sel.addEventListener("change", updateClocks);
+		}
+
+		function formatTime(zone) {
+			try {
+				return new Intl.DateTimeFormat("en-US", {
+					timeZone: zone,
+					hour: "numeric",
+					minute: "2-digit",
+					second: "2-digit",
+					hour12: true
+				}).format(new Date());
+			} catch (e) {
+				return "--:--:--";
+			}
+		}
+
+		function updateClocks() {
+			for (var i = 0; i < selects.length; i++)
+				clocks[i].textContent = formatTime(selects[i].value);
+		}
+
+		updateClocks();
+		setInterval(updateClocks, 1000);
+	</script>
 </body>
 
 </html>
